@@ -1,0 +1,22 @@
+﻿@model BeautyBook.Web.ViewModels.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Възникна грешка";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-1">500</h1>
+    <h2>Нещо се обърка</h2>
+    <p class="text-muted">
+        Възникна неочаквана грешка. Моля, опитай отново след малко.
+    </p>
+
+    @if (!string.IsNullOrEmpty(Model?.RequestId))
+    {
+        <p class="small text-muted">Код на заявката: <code>@Model.RequestId</code></p>
+    }
+
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-primary">
+        Към началната страница
+    </a>
+</div>

@@ -26,6 +26,11 @@ namespace BeautyBook.Web
                  .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
 
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.AccessDeniedPath = "/Home/AccessDenied";
+            });
+
             builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
             builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
             builder.Services.AddScoped<IServiceRepository, ServiceRepository>();
@@ -54,6 +59,7 @@ namespace BeautyBook.Web
                 app.UseHsts();
             }
 
+            app.UseStatusCodePagesWithReExecute("/Home/HttpStatus", "?code={0}");
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 
