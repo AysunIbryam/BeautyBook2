@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BeautyBook.Services.Core", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BeautyBook.Data.Models", "BeautyBook.Data.Models\BeautyBook.Data.Models.csproj", "{9D94E872-64E4-4AFA-87EE-C5A4DF63FB5D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BeautyBook.Tests", "BeautyBook.Tests\BeautyBook.Tests.csproj", "{B98C800A-F0C8-42C6-9D33-8A82112FC0B5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{9D94E872-64E4-4AFA-87EE-C5A4DF63FB5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9D94E872-64E4-4AFA-87EE-C5A4DF63FB5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9D94E872-64E4-4AFA-87EE-C5A4DF63FB5D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B98C800A-F0C8-42C6-9D33-8A82112FC0B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B98C800A-F0C8-42C6-9D33-8A82112FC0B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B98C800A-F0C8-42C6-9D33-8A82112FC0B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B98C800A-F0C8-42C6-9D33-8A82112FC0B5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
