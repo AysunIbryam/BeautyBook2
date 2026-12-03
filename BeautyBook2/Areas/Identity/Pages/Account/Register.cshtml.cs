@@ -77,8 +77,10 @@ namespace BeautyBook.Web.Areas.Identity.Pages.Account
 
             if (result.Succeeded)
             {
+                await userManager.AddToRoleAsync(user, RoleNames.User);
+
                 await signInManager.SignInAsync(user, isPersistent: false);
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Home", new { area = "" });
             }
 
             foreach (var error in result.Errors)
