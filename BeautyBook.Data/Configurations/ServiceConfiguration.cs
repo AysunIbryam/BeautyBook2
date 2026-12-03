@@ -9,6 +9,7 @@ namespace BeautyBook.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Service> builder)
         {
+            builder.Property(s => s.Price).HasPrecision(18, 2);
             builder.HasData(
                 new Service
                 {
