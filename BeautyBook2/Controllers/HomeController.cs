@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BeautyBook.Services.Core.Contracts;
 using BeautyBook.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,15 +8,21 @@ namespace BeautyBook.Web.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly ISalonServiceService serviceService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(
+            ILogger<HomeController> logger,
+            ISalonServiceService serviceService)
         {
             _logger = logger;
+            this.serviceService = serviceService;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var services = await serviceService.GetAllAsync();
+
+            return View(services);
         }
 
         public IActionResult Privacy()

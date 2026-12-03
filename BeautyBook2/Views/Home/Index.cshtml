@@ -1,4 +1,5 @@
-﻿@{
+﻿@model IEnumerable<BeautyBook.Data.Models.Service>
+@{
     ViewData["Title"] = "Начало";
 }
 
@@ -58,53 +59,35 @@
         <p>Избери процедурата, която е подходяща за теб.</p>
     </div>
 
-    <div class="price-list">
-        <div class="price-group">
-            <h3>Фризьорство</h3>
-            <div class="price-row">
-                <div><strong>Дамско подстригване</strong><small>45 мин.</small></div>
-                <span>30,00 €</span>
-            </div>
-            <div class="price-row">
-                <div><strong>Боядисване</strong><small>120 мин.</small></div>
-                <span>80,00 €</span>
-            </div>
-            <div class="price-row">
-                <div><strong>Сешоар</strong><small>30 мин.</small></div>
-                <span>20,00 €</span>
-            </div>
-        </div>
+    @if (Model.Any())
+    {
+        <div class="price-list">
+            @foreach (var group in Model
+                    .OrderBy(s => s.CategoryId)
+                    .ThenBy(s => s.Name)
+                    .GroupBy(s => s.Category.Name))
+            {
+                <div class="price-group">
+                    <h3>@group.Key</h3>
 
-        <div class="price-group">
-            <h3>Маникюр</h3>
-            <div class="price-row">
-                <div><strong>Класически маникюр</strong><small>45 мин.</small></div>
-                <span>25,00 €</span>
-            </div>
-            <div class="price-row">
-                <div><strong>Гел лак</strong><small>60 мин.</small></div>
-                <span>35,00 €</span>
-            </div>
-            <div class="price-row">
-                <div><strong>Изграждане на нокти</strong><small>120 мин.</small></div>
-                <span>60,00 €</span>
-            </div>
+                    @foreach (var service in group)
+                    {
+                        <div class="price-row">
+                            <div>
+                                <strong>@service.Name</strong>
+                                <small>@service.DurationMinutes мин.</small>
+                            </div>
+                            <span>@service.Price.ToString("0.00") €</span>
+                        </div>
+                    }
+                </div>
+            }
         </div>
-
-        <div class="price-group">
-            <h3>Грим</h3>
-            <div class="price-row">
-                <div><strong>Дневен грим</strong><small>45 мин.</small></div>
-                <span>40,00 €</span>
-            </div>
-            <div class="price-row">
-                <div><strong>Вечерен грим</strong><small>60 мин.</small></div>
-                <span>70,00 €</span>
-            </div>
-        </div>
-    </div>
-
-  
+    }
+    else
+    {
+        <p class="text-center text-muted">Все още няма добавени услуги.</p>
+    }
 </section>
 
 <section class="home-section salon-info">
